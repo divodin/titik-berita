@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UI Kit Titik Merah — palet warna, tipografi, tombol, chip, formulir, kartu, dan ikon yang digunakan pada prototype blog Titik Merah.">
+  <meta name="theme-color" content="#B91C2B">
+  <title>UI Kit — Titik Merah</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Gaya khusus halaman dokumentasi UI Kit (tidak dipakai di index.html) */
+    .kit-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .kit-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+    .kit-nav { display: flex; align-items: center; gap: 22px; }
+    .kit-nav a:not(.btn) {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s var(--ease-soft);
+    }
+    .kit-nav a:not(.btn):hover { color: var(--red-600); }
+
+    .kit-main { padding: 54px 0 80px; }
+    .kit-intro { max-width: 760px; margin-bottom: 14px; }
+    .kit-intro h1 {
+      margin-bottom: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(38px, 5.6vw, 60px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .kit-intro h1 em { color: var(--red-600); font-weight: 500; }
+    .kit-intro p { max-width: 60ch; color: var(--ink-soft); font-size: 15.5px; line-height: 1.75; }
+    .kit-intro__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+    .kit-section { padding: 46px 0 8px; margin-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 88px; }
+    .kit-section > .eyebrow { margin-bottom: 8px; }
+    .kit-section__title {
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: clamp(27px, 3.4vw, 36px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+    .kit-section__desc { max-width: 62ch; margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .kit-sub {
+      margin: 30px 0 14px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+    .swatch {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      box-shadow: var(--shadow-xs);
+    }
+    .swatch__color { height: 86px; border-bottom: 1px solid rgba(31, 26, 25, .07); }
+    .swatch__meta { padding: 11px 13px 13px; }
+    .swatch__name { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; }
+    .swatch__hex {
+      display: block;
+      margin: 2px 0 5px;
+      color: var(--red-700);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .swatch__use { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+
+    .kit-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .kit-panel--warm { background: var(--paper-warm); }
+    .kit-panel--dark { background: linear-gradient(128deg, var(--red-800) 0%, var(--red-700) 34%, var(--red-600) 100%); color: var(--white); }
+
+    .kit-type { display: grid; gap: 22px; }
+    .kit-type__row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; align-items: baseline; padding-bottom: 22px; border-bottom: 1px dashed var(--line-strong); }
+    .kit-type__row:last-child { padding-bottom: 0; border-bottom: 0; }
+    .kit-type__label { color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; line-height: 1.5; }
+    .kit-type__label span { display: block; color: var(--muted-light); font-weight: 500; letter-spacing: 0; text-transform: none; }
+    .kit-h1 { font-family: var(--font-display); font-size: clamp(34px, 4.4vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+    .kit-h2 { font-family: var(--font-display); font-size: clamp(27px, 3.2vw, 36px); font-weight: 600; line-height: 1.14; letter-spacing: -.025em; }
+    .kit-h3 { font-family: var(--font-display); font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+    .kit-quote { font-family: var(--font-display); font-size: 22px; font-style: italic; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; color: var(--ink); }
+    .kit-lead { max-width: 58ch; color: var(--ink-soft); font-size: 16px; line-height: 1.8; }
+    .kit-body { font-size: 15px; line-height: 1.7; color: var(--ink-soft); }
+    .kit-weights { display: grid; gap: 10px; }
+    .kit-weights p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; font-size: 19px; line-height: 1.4; }
+    .kit-weights span { min-width: 120px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .kit-inline-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+
+    .kit-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .kit-panel { min-width: 0; }
+    .kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .kit-row--between { justify-content: space-between; }
+    .kit-dot-bg {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+    }
+    .kit-bookmark-states { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; }
+    .kit-bookmark-states figure { display: grid; justify-items: center; gap: 9px; margin: 0; }
+    .kit-bookmark-states figcaption { color: var(--muted); font-size: 11.5px; text-align: center; }
+    .kit-bookmark-tile {
+      position: relative;
+      width: 156px;
+      height: 92px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #E9D5CF 0%, #D9B8B0 55%, #C79C93 100%);
+    }
+    .kit-bookmark-tile--dark { background: linear-gradient(135deg, var(--ink-soft) 0%, var(--ink) 100%); }
+    .kit-avatar-demo { width: 64px; height: 64px; }
+
+    .kit-form-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+    .kit-form-demo .newsletter__title { max-width: 15ch; }
+    .kit-form-demo__samples { display: grid; gap: 14px; }
+    .kit-form-demo__caption { margin: 2px 4px 0; color: rgba(255, 255, 255, .72); font-size: 11.5px; font-weight: 600; letter-spacing: .04em; }
+    .kit-form-demo .newsletter__field { cursor: default; }
+    .kit-form-demo .newsletter__error { margin-top: 0; }
+
+    .kit-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+    .kit-icon {
+      display: grid;
+      justify-items: center;
+      gap: 9px;
+      padding: 17px 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .kit-icon .icon { width: 22px; height: 22px; color: var(--red-600); }
+
+    .kit-token-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .kit-token {
+      display: grid;
+      gap: 10px;
+      justify-items: start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    .kit-token i { display: block; width: 60px; height: 46px; background: var(--red-600); }
+    .kit-token b { color: var(--ink); font-family: var(--font-body); font-size: 12.5px; font-weight: 700; }
+    .kit-shadow-demo { width: 100%; height: 74px; border-radius: var(--radius-md); background: var(--white); }
+
+    .kit-footer { padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+    .kit-footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 960px) {
+      .kit-nav a:not(.btn) { display: none; }
+      .kit-form-demo { grid-template-columns: 1fr; gap: 30px; }
+    }
+    @media (max-width: 620px) {
+      .kit-main { padding-top: 36px; }
+      .kit-panel { padding: 20px; border-radius: 18px; }
+      .kit-type__row { grid-template-columns: 1fr; gap: 8px; padding-bottom: 18px; }
+      .kit-form-demo { padding: 28px 20px; border-radius: 24px; }
+      .kit-section { margin-top: 26px; padding-top: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ikon UI (disalin dari index.html agar halaman ini mandiri) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21V4.5z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16 9.6"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.7v.3"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20.5l1.6-5.2a8 8 0 0 1-1.1-4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15"/><path d="M19.5 4.5l-15 15"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M21.5 2.5L10.8 13.2"/><path d="M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9 19-6.8z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <header class="kit-header">
+    <div class="container kit-header__inner">
+      <a class="brand" href="index.html" aria-label="Titik Merah — kembali ke prototype">
+        <span class="brand__mark" aria-hidden="true"><span></span></span>
+        <span class="brand__name">titik<span>merah</span></span>
+      </a>
+      <nav class="kit-nav" aria-label="Bagian UI Kit">
+        <a href="#warna">Warna</a>
+        <a href="#tipografi">Tipografi</a>
+        <a href="#tombol">Tombol</a>
+        <a href="#lencana">Lencana</a>
+        <a href="#formulir">Formulir</a>
+        <a href="#kartu">Kartu</a>
+        <a href="#ikon">Ikon</a>
+        <a class="btn btn--primary btn--sm" href="index.html">
+          Lihat Prototype
+          <svg class="icon icon--shift" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container kit-main" id="main" tabindex="-1">
+
+    <!-- ============================== PENGANTAR ============================== -->
+    <section class="kit-intro" aria-labelledby="kitTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>Design System</p>
+      <h1 id="kitTitle">UI Kit <em>Titik Merah</em></h1>
+      <p>Semua warna, tipografi, tombol, lencana, formulir, kartu, dan ikon pada prototype blog Titik Merah berasal dari satu sumber yang sama: <code>css/style.css</code>. Halaman ini menampilkan setiap komponen dalam keadaan aslinya agar mudah diperiksa dan dipakai ulang.</p>
+      <div class="kit-intro__actions">
+        <a class="btn btn--primary" href="#warna">
+          Mulai dari warna
+          <svg class="icon icon--down" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </a>
+        <a class="btn btn--outline" href="index.html">Buka blog prototype</a>
+      </div>
+    </section>
+
+    <!-- ============================== WARNA ============================== -->
+    <section class="kit-section" id="warna" aria-labelledby="warnaTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>01 · Warna</p>
+      <h2 class="kit-section__title" id="warnaTitle">Palet merah dan putih yang hangat</h2>
+      <p class="kit-section__desc">Merah dipakai untuk aksi, penekanan, dan identitas. Putih serta tint hangat dipakai untuk ruang baca. Semua warna didefinisikan sebagai custom property di <code>:root</code>.</p>
+
+      <h3 class="kit-sub">Skala merah</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-800)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 800</span>
+            <span class="swatch__hex">#7F0F1A · --red-800</span>
+            <span class="swatch__use">Ujung gelap gradien, latar panel newsletter.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-700)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 700</span>
+            <span class="swatch__hex">#9E1422 · --red-700</span>
+            <span class="swatch__use">Hover tombol utama, teks merah di latar terang.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-600)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 600 · Primary</span>
+            <span class="swatch__hex">#B91C2B · --red-600</span>
+            <span class="swatch__use">Tombol utama, tautan, chip aktif, aksen.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-500)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 500</span>
+            <span class="swatch__hex">#D62839 · --red-500</span>
+            <span class="swatch__use">Aksen dekoratif dan gradien terang.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-300)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 300</span>
+            <span class="swatch__hex">#F0A3A9 · --red-300</span>
+            <span class="swatch__use">Ikon di atas latar gelap, ornamen lembut.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-100)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 100</span>
+            <span class="swatch__hex">#FBE5E6 · --red-100</span>
+            <span class="swatch__use">Latar badge, hover lembut, highlight.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--red-50)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Merah 50</span>
+            <span class="swatch__hex">#FDF3F2 · --red-50</span>
+            <span class="swatch__use">Latar kartu, hover chip, area input.</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="kit-sub">Netral hangat: putih, kertas, dan tinta</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--white)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Putih</span>
+            <span class="swatch__hex">#FFFFFF · --white</span>
+            <span class="swatch__use">Kartu, permukaan, teks di atas merah.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--paper)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Kertas</span>
+            <span class="swatch__hex">#FFFCFA · --paper</span>
+            <span class="swatch__use">Latar utama halaman.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--paper-warm)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Kertas Hangat</span>
+            <span class="swatch__hex">#FFF8F5 · --paper-warm</span>
+            <span class="swatch__use">Latar bagian alternatif dan hover.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--ink)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Tinta</span>
+            <span class="swatch__hex">#1F1A19 · --ink</span>
+            <span class="swatch__use">Judul, teks utama, latar toast.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--ink-soft)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Tinta Lembut</span>
+            <span class="swatch__hex">#4B4240 · --ink-soft</span>
+            <span class="swatch__use">Teks isi dan deskripsi sekunder.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--muted)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Redup</span>
+            <span class="swatch__hex">#7C706C · --muted</span>
+            <span class="swatch__use">Keterangan, tanggal, meta artikel.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--muted-light)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Redup Terang</span>
+            <span class="swatch__hex">#A29591 · --muted-light</span>
+            <span class="swatch__use">Placeholder, pemisah titik, angka chip.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--line)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Garis</span>
+            <span class="swatch__hex">#F0E4E0 · --line</span>
+            <span class="swatch__use">Garis pemisah halus antar bagian.</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch__color" style="background: var(--line-strong)"></div>
+          <div class="swatch__meta">
+            <span class="swatch__name">Garis Kuat</span>
+            <span class="swatch__hex">#E4D3CE · --line-strong</span>
+            <span class="swatch__use">Batas chip, tombol outline, kontainer.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TIPOGRAFI ============================== -->
+    <section class="kit-section" id="tipografi" aria-labelledby="tipografiTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>02 · Tipografi</p>
+      <h2 class="kit-section__title" id="tipografiTitle">Fraunces untuk cerita, Plus Jakarta Sans untuk kejelasan</h2>
+      <p class="kit-section__desc">Kedua font di-host secara lokal di <code>assets/fonts/</code> sehingga tampilan tetap sama tanpa koneksi internet.</p>
+
+      <div class="kit-panel kit-type">
+        <div class="kit-type__row">
+          <div class="kit-type__label">Display 1<span>Fraunces 600 · clamp 34–52px</span></div>
+          <div class="kit-h1">Seni melambat di tengah hari yang serba cepat.</div>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Display 2<span>Fraunces 600 · clamp 27–36px</span></div>
+          <div class="kit-h2">Bacaan untuk menemani soremu.</div>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Judul kartu<span>Fraunces 600 · 23px</span></div>
+          <div class="kit-h3">Merawat Ingatan lewat Buku</div>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Kutipan<span>Fraunces Italic 500 · 22px</span></div>
+          <div class="kit-quote">Menulis adalah cara paling tenang untuk meninggalkan jejak.</div>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Paragraf pembuka<span>Plus Jakarta Sans 400 · 16px</span></div>
+          <p class="kit-lead">Di tengah hari-hari yang serba cepat, melambat bukan berarti berhenti. Ia cara untuk kembali melihat apa yang selama ini terlewat.</p>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Teks isi<span>Plus Jakarta Sans 400 · 15px</span></div>
+          <p class="kit-body">Tulisan yang baik tidak harus berisik. Kami memilih kata dengan hati-hati agar terasa dekat, jujur, dan tetap relevan bagi pembaca.</p>
+        </div>
+        <div class="kit-type__row">
+          <div class="kit-type__label">Label kecil<span>Eyebrow · kategori · meta</span></div>
+          <div class="kit-inline-row">
+            <span class="eyebrow" style="margin-bottom: 0"><span class="eyebrow__dot"></span>Pilihan Editor</span>
+            <span class="cat-label">Gaya Hidup</span>
+            <span class="pill pill--red">Budaya</span>
+            <span class="tag">Membaca</span>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="kit-sub">Ketebalan Plus Jakarta Sans</h3>
+      <div class="kit-panel kit-panel--warm kit-weights">
+        <p style="font-weight: 400"><span>400 Regular</span> Catatan, gagasan, dan cerita yang membekas.</p>
+        <p style="font-weight: 500"><span>500 Medium</span> Catatan, gagasan, dan cerita yang membekas.</p>
+        <p style="font-weight: 600"><span>600 SemiBold</span> Catatan, gagasan, dan cerita yang membekas.</p>
+        <p style="font-weight: 700"><span>700 Bold</span> Catatan, gagasan, dan cerita yang membekas.</p>
+        <p style="font-weight: 800"><span>800 ExtraBold</span> Catatan, gagasan, dan cerita yang membekas.</p>
+      </div>
+    </section>
+
+    <!-- ============================== TOMBOL ============================== -->
+    <section class="kit-section" id="tombol" aria-labelledby="tombolTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>03 · Tombol &amp; Tautan</p>
+      <h2 class="kit-section__title" id="tombolTitle">Satu bentuk pil, tiga tingkat penekanan</h2>
+      <p class="kit-section__desc">Tombol utama memakai merah 600 untuk aksi paling penting. Tombol outline untuk aksi sekunder, dan tombol putih untuk dipakai di atas panel merah.</p>
+
+      <div class="kit-stack">
+        <div class="kit-panel">
+          <h3 class="kit-sub" style="margin-top: 0">Tombol utama &amp; sekunder</h3>
+          <div class="kit-row">
+            <button class="btn btn--primary" type="button">
+              Baca artikel lengkap
+              <svg class="icon icon--shift" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <button class="btn btn--outline" type="button">
+              Muat lebih banyak
+              <svg class="icon icon--down" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+            </button>
+            <button class="btn btn--outline" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+              <span>Simpan artikel</span>
+            </button>
+            <button class="btn btn--outline is-saved" type="button" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+              <span>Tersimpan</span>
+            </button>
+            <button class="btn btn--primary" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>
+              Salin tautan
+            </button>
+          </div>
+
+          <h3 class="kit-sub">Ukuran</h3>
+          <div class="kit-row">
+            <button class="btn btn--primary btn--sm" type="button">Kecil · 40px</button>
+            <button class="btn btn--primary" type="button">Sedang · 46px</button>
+            <button class="btn btn--primary btn--lg" type="button">Besar · 52px</button>
+            <button class="btn btn--outline btn--block" type="button" style="max-width: 280px">Blok penuh · 100%</button>
+          </div>
+
+          <h3 class="kit-sub">Tombol ikon &amp; tautan teks</h3>
+          <div class="kit-row">
+            <button class="icon-btn" type="button" aria-label="Cari artikel">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            </button>
+            <button class="icon-btn is-active" type="button" aria-label="Artikel tersimpan" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+              <span class="saved-count" data-saved-count>2</span>
+            </button>
+            <button class="icon-btn" type="button" aria-label="Buka menu">
+              <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+            </button>
+            <a class="link-arrow" href="#tipografi">
+              Lihat tipografi
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="kit-panel kit-panel--dark">
+          <h3 class="kit-sub" style="margin-top: 0; color: rgba(255, 255, 255, .72)">Di atas latar merah</h3>
+          <div class="kit-row">
+            <button class="btn btn--white" type="button">
+              Berlangganan
+              <svg class="icon icon--shift" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+            <a class="link-arrow" href="#formulir" style="color: var(--white)">
+              Surat Minggu Pagi
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+            <span class="pill pill--white">Liputan Utama</span>
+            <span class="eyebrow eyebrow--light" style="margin-bottom: 0"><span class="eyebrow__dot"></span>Edisi Akhir Pekan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LENCANA & CHIP ============================== -->
+    <section class="kit-section" id="lencana" aria-labelledby="lencanaTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>04 · Lencana, Chip, &amp; Tag</p>
+      <h2 class="kit-section__title" id="lencanaTitle">Penanda kecil yang konsisten</h2>
+      <p class="kit-section__desc">Chip dipakai untuk memfilter kategori, pil untuk menandai label, dan tag untuk kata kunci di akhir artikel.</p>
+
+      <div class="kit-stack">
+        <div class="kit-panel">
+          <h3 class="kit-sub" style="margin-top: 0">Chip filter kategori</h3>
+          <div class="chips">
+            <button class="chip is-active" type="button" aria-pressed="true">Semua <span class="chip__count">12</span></button>
+            <button class="chip" type="button" aria-pressed="false">Gaya Hidup <span class="chip__count">2</span></button>
+            <button class="chip" type="button" aria-pressed="false">Teknologi <span class="chip__count">2</span></button>
+            <button class="chip" type="button" aria-pressed="false">Karier <span class="chip__count">2</span></button>
+            <button class="chip" type="button" aria-pressed="false">Budaya <span class="chip__count">2</span></button>
+            <button class="chip" type="button" aria-pressed="false">Perjalanan <span class="chip__count">3</span></button>
+            <button class="chip" type="button" aria-pressed="false">Opini <span class="chip__count">1</span></button>
+          </div>
+
+          <h3 class="kit-sub">Pil &amp; tag</h3>
+          <div class="kit-dot-bg">
+            <span class="pill pill--red">Gaya Hidup</span>
+            <span class="pill pill--white">Liputan Utama</span>
+            <span class="cat-label">Teknologi</span>
+            <span class="tag">AI</span>
+            <span class="tag">Etika</span>
+            <span class="tag">Pekerjaan</span>
+          </div>
+
+          <h3 class="kit-sub">Tombol simpan artikel</h3>
+          <div class="kit-dot-bg kit-bookmark-states">
+            <figure>
+              <div class="kit-bookmark-tile">
+                <button class="bookmark-btn" type="button" aria-label="Simpan artikel" aria-pressed="false">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+                </button>
+              </div>
+              <figcaption>Belum disimpan, di atas gambar</figcaption>
+            </figure>
+            <figure>
+              <div class="kit-bookmark-tile kit-bookmark-tile--dark">
+                <button class="bookmark-btn is-saved" type="button" aria-label="Hapus artikel dari tersimpan" aria-pressed="true">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+                </button>
+              </div>
+              <figcaption>Tersimpan</figcaption>
+            </figure>
+            <figure>
+              <span class="icon-btn is-active" style="cursor: default" aria-hidden="true">
+                <svg class="icon"><use href="#icon-bookmark"></use></svg>
+                <span class="saved-count">2</span>
+              </span>
+              <figcaption>Penghitung tersimpan</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FORMULIR ============================== -->
+    <section class="kit-section" id="formulir" aria-labelledby="formulirTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>05 · Formulir</p>
+      <h2 class="kit-section__title" id="formulirTitle">Kolom email dengan tiga keadaan</h2>
+      <p class="kit-section__desc">Keadaan normal, galat, dan berhasil. Di prototype aslinya, keadaan ini diatur otomatis oleh JavaScript saat pengunjung mengisi formulir Surat Minggu Pagi.</p>
+
+      <div class="newsletter kit-form-demo">
+        <div class="newsletter__content">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>Surat Minggu Pagi</p>
+          <h3 class="newsletter__title">Satu email, satu cerita baik. Setiap Minggu.</h3>
+          <p class="newsletter__desc">Tampilan kolom masukan di atas panel merah, lengkap dengan ikon surat di kiri dan tombol utama di kanan.</p>
+        </div>
+        <div class="newsletter__action kit-form-demo__samples">
+          <div class="newsletter__field">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+            <input type="email" placeholder="nama@email.com" aria-label="Contoh kolom email normal" readonly>
+            <button class="btn btn--primary" type="button">
+              Berlangganan
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+          <p class="kit-form-demo__caption">Keadaan normal</p>
+
+          <div class="newsletter__field is-error">
+            <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+            <input type="email" value="salah-email" aria-label="Contoh kolom email tidak valid" aria-invalid="true" readonly>
+            <button class="btn btn--primary" type="button">
+              Berlangganan
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </button>
+          </div>
+          <p class="newsletter__error" role="status">
+            <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+            <span>Format email belum tepat. Contoh: nama@email.com</span>
+          </p>
+
+          <div class="newsletter__success">
+            <span class="newsletter__success-icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-check"></use></svg>
+            </span>
+            <div>
+              <strong>Kamu sudah terdaftar!</strong>
+              <p>Cek kotak masukmu untuk surat pertama dari kami.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== KARTU ============================== -->
+    <section class="kit-section" id="kartu" aria-labelledby="kartuTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>06 · Kartu &amp; Komponen</p>
+      <h2 class="kit-section__title" id="kartuTitle">Kartu artikel, kutipan, penulis, dan notifikasi</h2>
+      <p class="kit-section__desc">Kartu artikel adalah komponen yang paling sering muncul: di beranda, halaman tersimpan, dan tulisan terkait di bawah artikel.</p>
+
+      <h3 class="kit-sub">Kartu artikel</h3>
+      <div class="article-grid" style="grid-template-columns: repeat(auto-fit, minmax(270px, 1fr))">
+        <article class="post-card" style="--i:0">
+          <div class="post-card__media">
+            <a href="index.html#/artikel/merawat-ingatan-lewat-buku" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/books.jpg" alt="Tumpukan buku di atas meja kayu" loading="lazy" decoding="async">
+            </a>
+            <button class="bookmark-btn" type="button" aria-label="Contoh tombol simpan artikel" aria-pressed="false" title="Simpan artikel">
+              <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+            </button>
+          </div>
+          <div class="post-card__meta">
+            <span class="cat-label">Budaya</span>
+            <span class="meta__dot" aria-hidden="true"></span>
+            <span>17 Des 2026</span>
+            <span class="meta__dot" aria-hidden="true"></span>
+            <span>5 menit baca</span>
+          </div>
+          <h3 class="post-card__title"><a href="index.html#/artikel/merawat-ingatan-lewat-buku">Merawat Ingatan lewat Buku</a></h3>
+          <p class="post-card__excerpt">Membaca ulang halaman yang pernah kita tandai seperti membuka surat dari diri sendiri di masa lalu.</p>
+          <div class="post-card__footer">
+            <div class="author author--sm">
+              <img class="author__avatar" src="assets/img/avatar-nadia.jpg" alt="" width="34" height="34" loading="lazy">
+              <div class="author__info">
+                <span class="author__name">Nadia Puspitasari</span>
+                <span class="author__role">Pendiri &amp; Pemimpin Redaksi</span>
+              </div>
+            </div>
+            <a class="post-card__arrow" href="index.html#/artikel/merawat-ingatan-lewat-buku" aria-label="Baca artikel: Merawat Ingatan lewat Buku">
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </article>
+
+        <div class="kit-stack">
+          <figure class="quote-card">
+            <div class="quote-card__mark" aria-hidden="true">&ldquo;</div>
+            <blockquote>Menulis adalah cara paling tenang untuk meninggalkan jejak.</blockquote>
+            <figcaption>Redaksi Titik Merah</figcaption>
+          </figure>
+
+          <aside class="author-card" aria-label="Contoh kartu penulis">
+            <img class="author-card__avatar" src="assets/img/avatar-arya.jpg" alt="" width="66" height="66" loading="lazy">
+            <div>
+              <p class="author-card__label">Ditulis oleh</p>
+              <p class="author-card__name">Arya Pratama</p>
+              <p class="author-card__bio">Menulis tentang teknologi dengan pertanyaan yang sederhana: apakah ia membantu kita hidup lebih manusiawi?</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <h3 class="kit-sub">Notifikasi (toast) &amp; keadaan kosong</h3>
+      <div class="kit-stack">
+        <div class="kit-panel kit-panel--warm">
+          <div class="kit-row" style="align-items: flex-start; gap: 22px">
+            <div class="kit-stack" style="gap: 10px; flex: 1 1 300px">
+              <div class="toast" role="status">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg>
+                <span>Artikel disimpan. Temukan di halaman Tersimpan.</span>
+              </div>
+              <div class="toast" role="status">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+                <span>Artikel dihapus dari daftar tersimpan.</span>
+              </div>
+              <div class="toast" role="status">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg>
+                <span>Tautan artikel berhasil disalin.</span>
+              </div>
+            </div>
+            <div class="empty-state" style="flex: 1 1 300px; margin: 0; background: var(--white)">
+              <span class="empty-state__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-bookmark"></use></svg>
+              </span>
+              <h3>Belum ada bacaan tersimpan</h3>
+              <p>Tekan ikon pita pada artikel mana pun untuk menyimpannya di sini.</p>
+              <a class="btn btn--primary btn--sm" href="index.html#/">
+                Jelajahi artikel
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== IKON ============================== -->
+    <section class="kit-section" id="ikon" aria-labelledby="ikonTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>07 · Ikon</p>
+      <h2 class="kit-section__title" id="ikonTitle">Satu set ikon garis 24 piksel</h2>
+      <p class="kit-section__desc">Semua ikon memakai goresan yang sama (<code>stroke: currentColor</code>) dan diambil dari satu sprite SVG di bagian atas <code>index.html</code>. Nama di bawah adalah ID simbolnya.</p>
+      <div class="kit-icons">
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>search</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>bookmark</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>arrow-right</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>arrow-left</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>arrow-up-right</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>chevron-down</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>clock</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>mail</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>check</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg>check-circle</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>info</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>menu</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>close</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>link</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg>chat</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>x</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-send"></use></svg>send</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg>home</div>
+        <div class="kit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-edit"></use></svg>edit</div>
+      </div>
+    </section>
+
+    <!-- ============================== BENTUK & BAYANGAN ============================== -->
+    <section class="kit-section" id="bentuk" aria-labelledby="bentukTitle">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>08 · Bentuk &amp; Bayangan</p>
+      <h2 class="kit-section__title" id="bentukTitle">Sudut membulat dan bayangan merah yang lembut</h2>
+      <p class="kit-section__desc">Bayangan selalu memakai rona merah-tinta, tidak pernah abu-abu netral, agar seluruh permukaan terasa satu keluarga.</p>
+
+      <div class="kit-token-grid">
+        <div class="kit-token"><i style="border-radius: var(--radius-sm)"></i><b>radius-sm · 10px</b>tag, label kecil</div>
+        <div class="kit-token"><i style="border-radius: var(--radius-md)"></i><b>radius-md · 16px</b>field, toast, media</div>
+        <div class="kit-token"><i style="border-radius: var(--radius-lg)"></i><b>radius-lg · 22px</b>kartu, panel</div>
+        <div class="kit-token"><i style="border-radius: var(--radius-xl)"></i><b>radius-xl · 28px</b>panel besar</div>
+        <div class="kit-token"><i style="border-radius: var(--radius-pill)"></i><b>radius-pill · 999px</b>tombol, chip, pil</div>
+      </div>
+
+      <div class="kit-token-grid" style="margin-top: 14px">
+        <div class="kit-token"><span class="kit-shadow-demo" style="box-shadow: var(--shadow-xs)"></span><b>shadow-xs</b>batas halus kartu</div>
+        <div class="kit-token"><span class="kit-shadow-demo" style="box-shadow: var(--shadow-sm)"></span><b>shadow-sm</b>kartu terangkat</div>
+        <div class="kit-token"><span class="kit-shadow-demo" style="box-shadow: var(--shadow-md)"></span><b>shadow-md</b>panel menonjol</div>
+        <div class="kit-token"><span class="kit-shadow-demo" style="box-shadow: var(--shadow-lg)"></span><b>shadow-lg</b>dialog &amp; lapisan atas</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="kit-footer">
+    <div class="container">
+      <p>&copy; 2026 Titik Merah · UI Kit untuk prototype blog.</p>
+      <p><a class="link-arrow" href="index.html">Kembali ke prototype <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

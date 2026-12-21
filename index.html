@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Titik Merah — jurnal digital berisi catatan, gagasan, dan cerita tentang gaya hidup, teknologi, karier, budaya, dan perjalanan.">
+  <meta name="theme-color" content="#B91C2B">
+  <title>Titik Merah — Jurnal Gagasan &amp; Cerita</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="home">
+
+  <!-- Ikon UI (satu sumber untuk seluruh halaman) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4.2L6 21V4.5z"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M14 6l6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16 9.6"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.7v.3"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1.1"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.8 8.8 0 0 1-3.8-.9L3 20.5l1.6-5.2a8 8 0 0 1-1.1-4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M4.5 4.5l15 15"/><path d="M19.5 4.5l-15 15"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M21.5 2.5L10.8 13.2"/><path d="M21.5 2.5l-6.8 19-3.9-8.3-8.3-3.9 19-6.8z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Indikator progres baca (hanya tampil di halaman artikel) -->
+  <div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar" id="readingProgressBar"></div></div>
+
+  <!-- Pengumuman edisi -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <p class="topbar__copy">
+        <span class="topbar__tag">Edisi Akhir Pekan</span>
+        <span class="topbar__text">Tujuh tulisan pilihan untuk menemani waktu santaimu.</span>
+      </p>
+      <button class="topbar__link" type="button" data-open-article="seni-melambat-ruang-kosong">
+        Baca edisi
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Header utama -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header__inner">
+      <a class="brand" href="#/" aria-label="Titik Merah — Beranda" data-brand>
+        <span class="brand__mark" aria-hidden="true"><span></span></span>
+        <span class="brand__name">titik<span>merah</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link is-active" href="#/" data-nav="home">Beranda</a>
+        <a class="nav-link" href="#/" data-nav="articles" data-scroll="#artikel">Artikel</a>
+        <div class="nav-dropdown">
+          <button class="nav-link nav-dropdown__toggle" type="button" id="categoryToggle" aria-expanded="false" aria-controls="categoryMenu">
+            Kategori
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <div class="category-menu" id="categoryMenu" hidden>
+            <p class="category-menu__title">Pilih topik</p>
+            <div class="category-menu__grid" id="categoryMenuList"></div>
+          </div>
+        </div>
+        <a class="nav-link" href="#/" data-nav="about" data-scroll="#tentang">Tentang</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" type="button" data-open-search aria-label="Cari artikel" title="Cari artikel (Ctrl + K)">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        </button>
+        <a class="icon-btn saved-btn" href="#/tersimpan" id="savedLink" aria-label="Artikel tersimpan">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bookmark"></use></svg>
+          <span class="saved-count" data-saved-count hidden>0</span>
+        </a>
+        <button class="btn btn--primary btn--sm header__cta" type="button" data-scroll="#newsletter">Berlangganan</button>
+        <button class="icon-btn header__menu" type="button" data-open-menu aria-label="Buka menu" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================== BERANDA ============================== -->
+    <section class="view" id="view-home" aria-label="Beranda">
+
+      <!-- Hero -->
+      <section class="hero" id="beranda" aria-label="Sorotan utama">
+        <div class="container hero__grid">
+          <div id="featuredMount"><!-- Artikel utama dirender oleh JavaScript --></div>
+          <aside class="hero__side" aria-label="Pilihan editor">
+            <div class="side__head">
+              <p class="eyebrow"><span class="eyebrow__dot"></span>Pilihan Editor</p>
+              <h2 class="side__title">Bacaan untuk menemani soremu.</h2>
+            </div>
+            <ol class="editor-list" id="editorList"></ol>
+            <figure class="quote-card">
+              <div class="quote-card__mark" aria-hidden="true">&ldquo;</div>
+              <blockquote>Menulis adalah cara paling tenang untuk meninggalkan jejak.</blockquote>
+              <figcaption>Redaksi Titik Merah</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Artikel terbaru -->
+      <section class="section articles" id="artikel" aria-labelledby="articlesTitle">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow__dot"></span>Jelajahi Tulisan</p>
+              <h2 class="section-title" id="articlesTitle">Artikel terbaru</h2>
+            </div>
+            <p class="section-head__desc">Dari gaya hidup hingga teknologi — ditulis dengan tenang, jujur, dan tetap relevan.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="chips" id="categoryChips" role="group" aria-label="Filter kategori artikel"></div>
+            <p class="filter-bar__count" id="articleCount" aria-live="polite"></p>
+          </div>
+          <div class="article-grid" id="articleGrid"></div>
+          <div class="empty-state" id="articleEmpty" hidden>
+            <span class="empty-state__icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-search"></use></svg>
+            </span>
+            <h3>Belum ada artikel di topik ini</h3>
+            <p>Coba pilih kategori lain atau kembali lihat semua tulisan yang tersedia.</p>
+            <button class="btn btn--primary" type="button" data-reset-filter>Lihat semua artikel</button>
+          </div>
+          <div class="load-more-wrap" id="loadMoreWrap">
+            <button class="btn btn--outline" type="button" id="loadMoreBtn">
+              Muat lebih banyak
+              <svg class="icon icon--down" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="section newsletter-section" id="newsletter" aria-labelledby="newsletterTitle">
+        <div class="container">
+          <div class="newsletter">
+            <div class="newsletter__content">
+              <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>Surat Minggu Pagi</p>
+              <h2 class="newsletter__title" id="newsletterTitle">Satu email, satu cerita baik. Setiap Minggu.</h2>
+              <p class="newsletter__desc">Kami merangkum tulisan terbaik, bacaan santai, dan satu pertanyaan yang layak direnungkan. Tanpa spam, bisa berhenti kapan saja.</p>
+            </div>
+            <div class="newsletter__action">
+              <form class="newsletter__form" id="newsletterForm" novalidate>
+                <label class="sr-only" for="newsletterEmail">Alamat email</label>
+                <div class="newsletter__field" id="newsletterField">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <input type="email" id="newsletterEmail" name="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" required aria-describedby="newsletterNote newsletterError">
+                  <button class="btn btn--primary" type="submit">
+                    Berlangganan
+                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                  </button>
+                </div>
+                <p class="newsletter__error" id="newsletterError" role="alert" hidden></p>
+                <p class="newsletter__note" id="newsletterNote">Gratis. Bergabung dengan 4.200+ pembaca yang berpikir perlahan.</p>
+              </form>
+              <div class="newsletter__success" id="newsletterSuccess" hidden>
+                <span class="newsletter__success-icon" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-check"></use></svg>
+                </span>
+                <div>
+                  <strong>Kamu sudah terdaftar!</strong>
+                  <p>Cek kotak masukmu untuk surat pertama dari kami.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================== ARTIKEL ============================== -->
+    <section class="view" id="view-article" aria-label="Halaman artikel" hidden>
+      <div id="articleContent"></div>
+    </section>
+
+    <!-- ============================== TERSIMPAN ============================== -->
+    <section class="view" id="view-saved" aria-label="Artikel tersimpan" hidden>
+      <div class="container saved-page">
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow__dot"></span>Rak Bacaanmu</p>
+          <h1 class="page-head__title">Artikel tersimpan</h1>
+          <p class="page-head__desc" id="savedCountText">Kumpulan tulisan yang ingin kamu baca lagi nanti.</p>
+        </header>
+        <div class="article-grid" id="savedGrid"></div>
+        <div class="empty-state" id="savedEmpty" hidden>
+          <span class="empty-state__icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-bookmark"></use></svg>
+          </span>
+          <h3>Belum ada bacaan tersimpan</h3>
+          <p>Tekan ikon pita pada artikel mana pun untuk menyimpannya di sini. Daftar ini tersimpan di perangkatmu.</p>
+          <button class="btn btn--primary" type="button" data-explore>
+            Jelajahi artikel
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Tentang -->
+  <footer class="site-footer" id="tentang">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="brand" href="#/" aria-label="Titik Merah — Beranda" data-brand>
+            <span class="brand__mark" aria-hidden="true"><span></span></span>
+            <span class="brand__name">titik<span>merah</span></span>
+          </a>
+          <p>Titik Merah adalah jurnal digital independen untuk catatan, gagasan, dan cerita yang membekas. Kami percaya tulisan yang baik tidak harus berisik.</p>
+          <a class="link-arrow" href="mailto:redaksi@titikmerah.id">
+            redaksi@titikmerah.id
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+        <nav class="footer__col" aria-label="Jelajahi">
+          <h3>Jelajahi</h3>
+          <ul class="footer__links">
+            <li><a class="footer-link" href="#/" data-scroll="top">Beranda</a></li>
+            <li><a class="footer-link" href="#/" data-scroll="#artikel">Artikel</a></li>
+            <li><a class="footer-link" href="#/tersimpan">Tersimpan</a></li>
+            <li><a class="footer-link" href="#/" data-scroll="#newsletter">Surat Minggu Pagi</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-label="Topik">
+          <h3>Topik</h3>
+          <ul class="footer__links" id="footerTopics"></ul>
+        </nav>
+        <div class="footer__col">
+          <h3>Untuk Redaksi</h3>
+          <p class="footer__contact-text">Punya gagasan atau ingin menulis untuk kami? Kirimkan satu paragraf ide terbaikmu.</p>
+          <a class="link-arrow" href="mailto:redaksi@titikmerah.id?subject=Ide%20Tulisan%20untuk%20Titik%20Merah">
+            Kirim ide tulisan
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Titik Merah. Prototype antarmuka blog.</p>
+        <p>Dibuat dengan HTML, CSS, dan JavaScript.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dialog pencarian -->
+  <dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle">
+    <div class="search-dialog__panel">
+      <div class="search-dialog__head">
+        <h2 class="sr-only" id="searchTitle">Cari artikel</h2>
+        <div class="search-dialog__input-wrap">
+          <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <label class="sr-only" for="searchInput">Cari artikel</label>
+          <input type="search" id="searchInput" placeholder="Cari judul, topik, atau penulis..." autocomplete="off" spellcheck="false">
+        </div>
+        <button class="icon-btn" type="button" data-close-search aria-label="Tutup pencarian">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <div class="search-dialog__body">
+        <div id="searchSuggestions">
+          <p class="search-label">Topik populer</p>
+          <div class="chips" id="searchTermChips"></div>
+        </div>
+        <div id="searchResultsWrap" hidden>
+          <p class="search-label" id="searchResultsLabel"></p>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="search-empty" id="searchEmpty" hidden>
+          <span class="search-empty__icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-search"></use></svg>
+          </span>
+          <h3>Tidak ada artikel yang cocok</h3>
+          <p>Coba kata kunci lain seperti &ldquo;menulis&rdquo;, &ldquo;karier&rdquo;, atau &ldquo;buku&rdquo;.</p>
+        </div>
+      </div>
+      <div class="search-dialog__foot" aria-hidden="true">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> jelajahi</span>
+        <span><kbd>Enter</kbd> buka</span>
+        <span><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog menu seluler -->
+  <dialog class="menu-dialog" id="menuDialog" aria-labelledby="menuTitle">
+    <div class="menu-dialog__panel">
+      <div class="menu-dialog__head">
+        <h2 class="sr-only" id="menuTitle">Menu navigasi</h2>
+        <a class="brand" href="#/" aria-label="Titik Merah — Beranda" data-brand data-menu-link>
+          <span class="brand__mark" aria-hidden="true"><span></span></span>
+          <span class="brand__name">titik<span>merah</span></span>
+        </a>
+        <button class="icon-btn" type="button" data-close-menu aria-label="Tutup menu">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <nav class="mobile-nav" aria-label="Navigasi seluler">
+        <a class="mobile-nav__link" href="#/" data-mobile-nav="home" data-menu-link>Beranda</a>
+        <a class="mobile-nav__link" href="#/" data-mobile-nav="articles" data-scroll="#artikel" data-menu-link>Artikel</a>
+        <a class="mobile-nav__link" href="#/" data-scroll="#newsletter" data-menu-link>Surat Minggu Pagi</a>
+        <a class="mobile-nav__link" href="#/tersimpan" data-mobile-nav="saved" data-menu-link>
+          Tersimpan
+          <span class="mobile-count" data-saved-count hidden>0</span>
+        </a>
+        <a class="mobile-nav__link" href="#/" data-mobile-nav="about" data-scroll="#tentang" data-menu-link>Tentang</a>
+      </nav>
+      <div class="menu-dialog__section">
+        <p class="search-label">Jelajahi topik</p>
+        <div class="chips" id="mobileCategoryChips"></div>
+      </div>
+      <button class="btn btn--primary btn--block" type="button" data-open-search data-menu-search>
+        <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+        Cari artikel
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Notifikasi ringan -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
